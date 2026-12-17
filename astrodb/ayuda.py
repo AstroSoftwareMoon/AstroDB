@@ -109,7 +109,7 @@ Restricciones
     "INDICES": """\
 Índices
   CREAR INDICE idx SOBRE t (col);          CREATE INDEX idx ON t (col);
-  CREAR UNICO INDICE idx SOBRE t (col);    CREATE UNIQUE INDEX idx ON t (col);
+  CREAR INDICE UNICO idx SOBRE t (col);    CREATE UNIQUE INDEX idx ON t (col);
   BORRAR INDICE idx SOBRE t;               DROP INDEX idx ON t;
   MOSTRAR INDICES DE t;                    SHOW INDEX FROM t;""",
     "VISTAS": """\

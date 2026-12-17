@@ -43,7 +43,7 @@ _EN = {
     "BORRAR CLAVE FORANEA": "DROP FOREIGN KEY", "BORRAR RESTRICCION": "DROP CONSTRAINT",
     "MODIFICAR COLUMNA": "MODIFY COLUMN", "CAMBIAR COLUMNA": "CHANGE COLUMN",
     "RENOMBRAR COLUMNA": "RENAME COLUMN", "RENOMBRAR A": "RENAME TO", "PRIMERO": "FIRST",
-    "DESPUES": "AFTER", "CREAR INDICE": "CREATE INDEX", "CREAR UNICO INDICE": "CREATE UNIQUE INDEX",
+    "DESPUES": "AFTER", "CREAR INDICE": "CREATE INDEX", "CREAR INDICE UNICO": "CREATE UNIQUE INDEX",
     "BORRAR INDICE SOBRE": "DROP INDEX", "CREAR VISTA": "CREATE VIEW",
     "CREAR O REEMPLAZAR VISTA": "CREATE OR REPLACE VIEW", "BORRAR VISTA": "DROP VIEW",
     "INSERTAR EN": "INSERT INTO", "INSERTAR IGNORAR EN": "INSERT IGNORE INTO",
@@ -392,7 +392,7 @@ class _Render:
                 + ", ".join(self.accion(a) for a in s.acciones))
 
     def s_CrearIndice(self, s):
-        cab = self.k("CREAR UNICO INDICE" if s.unico else "CREAR INDICE")
+        cab = self.k("CREAR INDICE UNICO" if s.unico else "CREAR INDICE")
         return f"{cab} {self.ident(s.nombre)} {self.k('SOBRE')} {self.nombre_cal(s.bd, s.tabla)} {self.lista_ids(s.columnas)}"
 
     def s_BorrarIndice(self, s):

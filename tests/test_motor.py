@@ -383,3 +383,23 @@ def test_mostrar(tienda):
     assert "AL ELIMINAR CASCADA" in ddl and "ENUMERADO('pendiente','enviado','entregado')" in ddl
     assert filas(tienda, "MOSTRAR COLUMNAS DE categorias")[1][0] == "nombre"
     assert "CREAR VISTA" in filas(tienda, "MOSTRAR CREAR VISTA resumen_clientes")[0][1]
+
+
+def test_indice_unico_en_los_dos_ordenes(con):
+    con.ejecutar("CREAR TABLA t (a ENTERO, b ENTERO)")
+    con.ejecutar("CREAR INDICE UNICO ia SOBRE t (a)")
+    con.ejecutar("CREAR UNICO INDICE ib SOBRE t (b)")
+    con.ejecutar("INSERTAR EN t VALORES (1, 1)")
+    assert error(con, "INSERTAR EN t VALORES (1, 2)").codigo == 1062
+    assert error(con, "INSERTAR EN t VALORES (2, 1)").codigo == 1062
+    assert astrodb.a_mariadb("CREAR INDICE UNICO ia SOBRE t (a)") == "CREATE UNIQUE INDEX ia ON t (a);"
+
+
+def test_acciones_fk_no_accion_y_establecer_nulo(con):
+    con.ejecutar("CREAR TABLA p (id ENTERO CLAVE PRIMARIA)")
+    con.ejecutar("CREAR TABLA h (id ENTERO, p ENTERO, CLAVE FORANEA (p) REFERENCIA p (id) AL ELIMINAR NO ACCION)")
+    con.ejecutar_todo("INSERTAR EN p VALORES (1); INSERTAR EN h VALORES (1, 1)")
+    assert error(con, "ELIMINAR DE p").codigo == 1451
+    # ESTABLECER NULO no tiene sentido sobre una columna NO NULO (MariaDB: errno 150)
+    e = error(con, "CREAR TABLA h2 (p ENTERO NO NULO, CLAVE FORANEA (p) REFERENCIA p (id) AL ELIMINAR ESTABLECER NULO)")
+    assert e.codigo == 1005

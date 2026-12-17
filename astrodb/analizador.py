@@ -226,6 +226,7 @@ class Analizador:
             return self.crear_tabla()
         unico = self.acepta("UNICO")
         if self.acepta("INDICE"):
+            unico = self.acepta("UNICO") or unico  # CREAR INDICE UNICO ... (orden natural en español)
             nombre = self.identificador()
             self.espera("SOBRE")
             bd, tabla = self.nombre_calificado()
@@ -326,7 +327,7 @@ class Analizador:
                 return a
         if self.acepta("ESTABLECER", "NULO"):
             return "ESTABLECER NULO"
-        if self.acepta("SIN", "ACCION"):
+        if self.acepta("SIN", "ACCION") or self.acepta("NO", "ACCION"):
             return "RESTRINGIR"
         self.error()
 

@@ -370,6 +370,11 @@ class Sesion:
                 th, tp = t.columna(hc).tipo, padre.columna(pc).tipo
                 if th.es_numerico != tp.es_numerico:
                     raise errores.fk_mal_formada(t.bd, t.nombre, f"Los tipos de '{hc}' y '{pc}' no son compatibles")
+            if "ESTABLECER NULO" in (ref.al_eliminar, ref.al_actualizar):
+                for hc in r.columnas:
+                    if not t.columna(hc).nulo:
+                        raise errores.fk_mal_formada(
+                            t.bd, t.nombre, f"ESTABLECER NULO no es posible: la columna '{hc}' es NO NULO")
             usados = [f["nombre"] for f in t.foraneas] + [v["nombre"] for v in t.verificaciones]
             if r.nombre and r.nombre.lower() in {u.lower() for u in usados}:
                 raise errores.clave_duplicada(r.nombre)
@@ -1103,6 +1108,8 @@ class Sesion:
                     nombre = it.alias
                 elif isinstance(it.expr, S.Columna):
                     nombre = it.expr.nombre
+                elif isinstance(it.expr, S.Literal) and isinstance(it.expr.valor, str):
+                    nombre = it.expr.valor  # MariaDB titula 'hola' como hola
                 else:
                     nombre = it.texto
                 nombres.append(nombre)
