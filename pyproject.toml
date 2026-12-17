@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astrodb"
+version = "1.0.0"
+description = "Base de datos relacional estilo MariaDB con el lenguaje SQL en español (educativa)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["base de datos", "sql", "español", "mariadb", "educación"]
+classifiers = [
+    "Natural Language :: Spanish",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database :: Database Engines/Servers",
+    "Topic :: Education",
+]
+
+[project.scripts]
+astrodb = "astrodb.cliente:main"
+astrodb-servidor = "astrodb.red:main"
+astrodb-volcado = "astrodb.volcado:main"
+
+[tool.setuptools]
+packages = ["astrodb"]
