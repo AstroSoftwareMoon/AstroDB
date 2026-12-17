@@ -41,6 +41,8 @@ Esta tabla resume los errores más comunes con su mensaje en MariaDB, y debajo s
 | 1242   | La subconsulta devuelve más de 1 fila                | Subquery returns more than 1 row                 |
 | 1305   | La FUNCION bd.x no existe                            | FUNCTION db.x does not exist                     |
 
+![Errores en la consola de AstroDB: pista al escribir SELECT, tabla inexistente y entrada duplicada](../docs/img/pista.png)
+
 ## 1064: error de sintaxis
 
 Es el más común. AstroDB te dice **dónde** se ha liado: el texto tras `cerca de` es justo donde

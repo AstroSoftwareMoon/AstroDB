@@ -10,16 +10,7 @@ y AstroDB son SGBD.
 MariaDB y AstroDB son **relacionales**: guardan la información en **tablas**, parecidas a una
 hoja de cálculo.
 
-```text
-Tabla: clientes
-+----+---------------+-----------------+-----------+
-| id | nombre        | email           | ciudad    |   ← columnas (campos)
-+----+---------------+-----------------+-----------+
-|  1 | Ana García    | ana@correo.es   | Madrid    |   ← fila (registro)
-|  2 | Luis Pérez    | luis@correo.es  | Sevilla   |
-|  3 | Marta Sánchez | marta@correo.es | Madrid    |
-+----+---------------+-----------------+-----------+
-```
+![Partes de una tabla: nombre de la tabla, columnas, filas, clave primaria y valor NULO](../docs/img/tabla.svg)
 
 | Concepto            | Qué es                                                        | En inglés            |
 |---------------------|---------------------------------------------------------------|----------------------|
@@ -58,6 +49,47 @@ Las relaciones pueden ser:
 * **Muchos a muchos (N:M)**: un pedido tiene muchos productos y un producto está en muchos
   pedidos. Se resuelve con una tabla intermedia (`lineas_pedido`).
 * **Uno a uno (1:1)**: poco frecuente, por ejemplo, un usuario y su perfil.
+
+Así se relacionan las tablas de la tienda de ejemplo. Este dibujo se llama **diagrama
+entidad-relación** (*ER*). Las patas de gallo `}o` indican el lado "muchos":
+
+```mermaid
+erDiagram
+    clientes ||--o{ pedidos : "hace"
+    pedidos ||--|{ lineas_pedido : "contiene"
+    productos ||--o{ lineas_pedido : "aparece en"
+    categorias |o--o{ productos : "agrupa"
+    clientes {
+        ENTERO id PK
+        CADENA nombre
+        CADENA email
+        CADENA ciudad
+        FECHA fecha_alta
+    }
+    pedidos {
+        ENTERO id PK
+        ENTERO cliente_id FK
+        FECHA fecha
+        ENUMERADO estado
+    }
+    lineas_pedido {
+        ENTERO pedido_id PK, FK
+        ENTERO producto_id PK, FK
+        ENTERO cantidad
+        DECIMAL precio_unidad
+    }
+    productos {
+        ENTERO id PK
+        CADENA nombre
+        ENTERO categoria_id FK
+        DECIMAL precio
+        ENTERO stock
+    }
+    categorias {
+        ENTERO id PK
+        CADENA nombre
+    }
+```
 
 ## SQL: el lenguaje de las bases de datos
 

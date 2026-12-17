@@ -1,0 +1,37 @@
+name: 🐞 Informar de un error
+description: Algo no funciona como debería (o no como en MariaDB)
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: ¡Gracias por ayudar a mejorar AstroDB! Cuanto más concreto seas, antes se arregla.
+  - type: textarea
+    id: sentencia
+    attributes:
+      label: Sentencias para reproducirlo
+      description: Las sentencias AstroSQL que ejecutaste, desde una base de datos vacía si es posible.
+      render: sql
+      placeholder: |
+        CREAR TABLA t (id ENTERO CLAVE PRIMARIA);
+        SELECCIONAR * DE t;
+    validations:
+      required: true
+  - type: textarea
+    id: obtenido
+    attributes:
+      label: Qué ocurre
+      description: El resultado o el mensaje de error que ves.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas
+      description: Si sabes qué haría MariaDB con la sentencia equivalente, cuéntalo.
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: La salida de `astrodb -V` y tu versión de Python.
+      placeholder: astrodb Ver 1.0.0-AstroDB, Python 3.12

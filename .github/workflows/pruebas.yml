@@ -1,0 +1,27 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalar AstroDB
+        run: pip install . pytest
+      - name: Ejecutar las pruebas (motor, herramientas y ejemplos de la wiki)
+        run: python -m pytest -q
+      - name: Cargar la base de datos de ejemplo con el cliente instalado
+        run: |
+          astrodb -d /tmp/datos < ejemplos/tienda.sql
+          astrodb -d /tmp/datos tienda -e "SELECCIONAR * DE resumen_clientes;"

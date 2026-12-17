@@ -1,5 +1,7 @@
 # Wiki de AstroDB
 
+![AstroDB: la base de datos que habla español](../docs/img/banner.png)
+
 **AstroDB** es una base de datos relacional que funciona como **MariaDB** (y MySQL),
 pero con **todo el lenguaje SQL en español**. Se llama *AstroSQL* a este SQL en español.
 
@@ -19,6 +21,8 @@ pasar a MariaDB es cuestión de cambiar palabras, y esta wiki te enseña siempre
 > 💡 **Truco**: en el cliente de AstroDB escribe `\ingles` y verás, antes de cada resultado,
 > cómo se escribiría tu sentencia en MariaDB. También puedes escribir
 > `traducir SELECCIONAR * DE clientes;` para traducir sin ejecutar nada.
+
+![Demostración de la consola de AstroDB](../docs/img/demo.gif)
 
 ---
 
@@ -86,15 +90,44 @@ $ astrodb tienda
 AstroDB [tienda]>
 ```
 
-Tiene estas tablas:
+Tiene cinco tablas y una vista (`resumen_clientes`, el total gastado por cada cliente):
 
-```text
-clientes (id, nombre, email, ciudad, fecha_alta)
-categorias (id, nombre)
-productos (id, nombre, categoria_id → categorias, precio, stock)
-pedidos (id, cliente_id → clientes, fecha, estado)
-lineas_pedido (pedido_id → pedidos, producto_id → productos, cantidad, precio_unidad)
-resumen_clientes  ← es una VISTA
+```mermaid
+erDiagram
+    clientes ||--o{ pedidos : "hace"
+    pedidos ||--|{ lineas_pedido : "contiene"
+    productos ||--o{ lineas_pedido : "aparece en"
+    categorias |o--o{ productos : "agrupa"
+    clientes {
+        ENTERO id PK
+        CADENA nombre
+        CADENA email
+        CADENA ciudad
+        FECHA fecha_alta
+    }
+    pedidos {
+        ENTERO id PK
+        ENTERO cliente_id FK
+        FECHA fecha
+        ENUMERADO estado
+    }
+    lineas_pedido {
+        ENTERO pedido_id PK, FK
+        ENTERO producto_id PK, FK
+        ENTERO cantidad
+        DECIMAL precio_unidad
+    }
+    productos {
+        ENTERO id PK
+        CADENA nombre
+        ENTERO categoria_id FK
+        DECIMAL precio
+        ENTERO stock
+    }
+    categorias {
+        ENTERO id PK
+        CADENA nombre
+    }
 ```
 
 ## Cómo leer esta wiki

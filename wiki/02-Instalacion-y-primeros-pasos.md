@@ -195,6 +195,8 @@ id	nombre
 
 ## Ver la traducción a MariaDB mientras aprendes
 
+![La consola de AstroDB con el modo \ingles activado](../docs/img/consola.png)
+
 ```text
 AstroDB [tienda]> \ingles
 Equivalente MariaDB: ACTIVADO

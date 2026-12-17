@@ -9,13 +9,25 @@ description = "Base de datos relacional estilo MariaDB con el lenguaje SQL en es
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-keywords = ["base de datos", "sql", "español", "mariadb", "educación"]
+authors = [{ name = "AstroSoftwareMoon" }]
+keywords = ["base de datos", "sql", "español", "spanish", "mariadb", "mysql", "educación",
+            "aprender sql", "learn sql", "database"]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
     "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Topic :: Database :: Database Engines/Servers",
     "Topic :: Education",
 ]
+
+[project.urls]
+"Página principal" = "https://github.com/AstroSoftwareMoon/AstroDB"
+"Wiki" = "https://github.com/AstroSoftwareMoon/AstroDB/blob/HEAD/wiki/Inicio.md"
+"Incidencias" = "https://github.com/AstroSoftwareMoon/AstroDB/issues"
+"Cambios" = "https://github.com/AstroSoftwareMoon/AstroDB/blob/HEAD/CHANGELOG.md"
 
 [project.scripts]
 astrodb = "astrodb.cliente:main"

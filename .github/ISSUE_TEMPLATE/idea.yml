@@ -1,0 +1,17 @@
+name: 💡 Proponer una idea
+description: Una función, comando o mejora nueva para AstroDB
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Tu idea
+      description: Qué te gustaría que hiciera AstroDB. Si existe en MariaDB, indica cómo se llama allí.
+    validations:
+      required: true
+  - type: textarea
+    id: ejemplo
+    attributes:
+      label: Cómo se escribiría
+      description: Un ejemplo en AstroSQL de cómo te imaginas que se usaría.
+      render: sql

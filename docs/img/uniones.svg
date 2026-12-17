@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-label="Tipos de unión: UNIR INTERNA, UNIR IZQUIERDA, UNIR DERECHA y anti-unión">
+  <title>Tipos de UNIR (JOIN) en AstroDB y MariaDB</title>
+  <defs>
+    <circle id="A" cx="-30" cy="0" r="52"/>
+    <circle id="B" cx="30" cy="0" r="52"/>
+    <clipPath id="enA"><use href="#A"/></clipPath>
+    <mask id="sinB"><rect x="-120" y="-80" width="240" height="160" fill="#fff"/><use href="#B" fill="#000"/></mask>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <style>
+      .tit { font: 700 17px Inter, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f1f5f9; }
+      .en  { font: 14px 'DejaVu Sans Mono', Menlo, Consolas, monospace; fill: #67e8f9; }
+      .ex  { font: 13px Inter, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #94a3b8; }
+      .let { font: 700 15px Inter, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+      .borde { fill: none; stroke: #94a3b8; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="960" height="300" rx="18" fill="#0d1117"/>
+  <rect x=".5" y=".5" width="959" height="299" rx="18" fill="none" stroke="#30363d"/>
+
+  <!-- 1. UNIR / UNIR INTERNA -->
+  <g transform="translate(120 105)">
+    <use href="#B" fill="url(#g)" clip-path="url(#enA)"/>
+    <use href="#A" class="borde"/><use href="#B" class="borde"/>
+    <text class="let" x="-62" y="5">A</text><text class="let" x="52" y="5">B</text>
+    <text class="tit" y="90" text-anchor="middle">UNIR INTERNA</text>
+    <text class="en" y="113" text-anchor="middle">INNER JOIN</text>
+    <text class="ex" y="140" text-anchor="middle">solo lo que está en A y en B</text>
+  </g>
+
+  <!-- 2. UNIR IZQUIERDA -->
+  <g transform="translate(360 105)">
+    <use href="#A" fill="url(#g)"/>
+    <use href="#A" class="borde"/><use href="#B" class="borde"/>
+    <text class="let" x="-62" y="5">A</text><text class="let" x="52" y="5">B</text>
+    <text class="tit" y="90" text-anchor="middle">UNIR IZQUIERDA</text>
+    <text class="en" y="113" text-anchor="middle">LEFT JOIN</text>
+    <text class="ex" y="140" text-anchor="middle">todo A (y lo de B si existe)</text>
+  </g>
+
+  <!-- 3. UNIR DERECHA -->
+  <g transform="translate(600 105)">
+    <use href="#B" fill="url(#g)"/>
+    <use href="#A" class="borde"/><use href="#B" class="borde"/>
+    <text class="let" x="-62" y="5">A</text><text class="let" x="52" y="5">B</text>
+    <text class="tit" y="90" text-anchor="middle">UNIR DERECHA</text>
+    <text class="en" y="113" text-anchor="middle">RIGHT JOIN</text>
+    <text class="ex" y="140" text-anchor="middle">todo B (y lo de A si existe)</text>
+  </g>
+
+  <!-- 4. Anti-unión -->
+  <g transform="translate(840 105)">
+    <use href="#A" fill="url(#g)" mask="url(#sinB)"/>
+    <use href="#A" class="borde"/><use href="#B" class="borde"/>
+    <text class="let" x="-62" y="5">A</text><text class="let" x="52" y="5">B</text>
+    <text class="tit" y="90" text-anchor="middle">A sin pareja en B</text>
+    <text class="en" y="113" text-anchor="middle">LEFT JOIN … IS NULL</text>
+    <text class="ex" y="140" text-anchor="middle">IZQUIERDA + DONDE b ES NULO</text>
+  </g>
+</svg>

@@ -14,13 +14,7 @@ Los datos están repartidos en varias tablas (clientes, pedidos, productos...). 
 > En inglés el tipo va delante (`LEFT JOIN`); en AstroDB va detrás, como un adjetivo en
 > español: `UNIR IZQUIERDA` ("unión izquierda").
 
-```text
-   UNIR INTERNA          UNIR IZQUIERDA         UNIR DERECHA
-   ┌───┬───┬───┐         ┌───┬───┬───┐          ┌───┬───┬───┐
-   │ A │███│ B │         │███│███│ B │          │ A │███│███│
-   └───┴───┴───┘         └───┴───┴───┘          └───┴───┴───┘
-   solo lo común         todo A + lo común      todo B + lo común
-```
+![UNIR INTERNA, UNIR IZQUIERDA, UNIR DERECHA y filas sin pareja](../docs/img/uniones.svg)
 
 ## UNIR (INNER JOIN)
 

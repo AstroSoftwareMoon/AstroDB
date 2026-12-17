@@ -1,5 +1,5 @@
-"""Comprueba la wiki: todos los bloques ```sql deben ser AstroSQL válido y los enlaces
-internos deben apuntar a páginas (y apartados) que existen."""
+"""Comprueba la wiki: todos los bloques ```sql deben ser AstroSQL válido, y los enlaces e
+imágenes de la wiki y del README deben apuntar a archivos (y apartados) que existen."""
 
 import os
 import re
@@ -50,27 +50,32 @@ def _ancla(titulo):
     return t.replace(" ", "-")
 
 
-def _anclas(pagina):
-    with open(os.path.join(WIKI, pagina), encoding="utf-8") as f:
+def _anclas(ruta):
+    with open(ruta, encoding="utf-8") as f:
         texto = re.sub(r"```.*?```", "", f.read(), flags=re.S)
     return {_ancla(m) for m in re.findall(r"^#+ (.+)$", texto, flags=re.M)}
 
 
+DOCUMENTOS = [os.path.join(WIKI, p) for p in PAGINAS] + [
+    os.path.join(RAIZ, p) for p in ("README.md", "CONTRIBUTING.md", "CHANGELOG.md")]
+
+
 def _enlaces():
-    for pagina in PAGINAS:
-        with open(os.path.join(WIKI, pagina), encoding="utf-8") as f:
+    for doc in DOCUMENTOS:
+        with open(doc, encoding="utf-8") as f:
             texto = f.read()
-        for destino in re.findall(r"\]\(([^)\s]+)\)", texto):
+        destinos = re.findall(r"\]\(([^)\s]+)\)", texto) + re.findall(r'<img src="([^"]+)"', texto)
+        nombre = os.path.relpath(doc, RAIZ)
+        for destino in destinos:
             if "://" in destino:
                 continue
-            yield pytest.param(pagina, destino, id=f"{pagina}->{destino}")
+            yield pytest.param(doc, destino, id=f"{nombre}->{destino}")
 
 
-@pytest.mark.parametrize("pagina,destino", list(_enlaces()))
-def test_enlaces_internos(pagina, destino):
+@pytest.mark.parametrize("doc,destino", list(_enlaces()))
+def test_enlaces_internos(doc, destino):
     archivo, _, ancla = destino.partition("#")
-    objetivo = pagina if not archivo else archivo
-    ruta = os.path.normpath(os.path.join(WIKI, objetivo))
-    assert os.path.exists(ruta), f"{pagina}: el enlace {destino} apunta a un archivo que no existe"
+    ruta = os.path.normpath(os.path.join(os.path.dirname(doc), archivo)) if archivo else doc
+    assert os.path.exists(ruta), f"{doc}: el enlace {destino} apunta a un archivo que no existe"
     if ancla:
-        assert ancla in _anclas(os.path.basename(ruta)), f"{pagina}: no existe el apartado #{ancla}"
+        assert ancla in _anclas(ruta), f"{doc}: no existe el apartado #{ancla}"

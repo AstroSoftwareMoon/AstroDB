@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Logo de AstroDB">
+  <title>AstroDB</title>
+  <defs>
+    <linearGradient id="cuerpo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="tapa" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="luna" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <mask id="creciente">
+      <rect width="128" height="128" fill="#fff"/>
+      <circle cx="103" cy="20" r="15" fill="#000"/>
+    </mask>
+  </defs>
+
+  <!-- cilindro de base de datos -->
+  <path d="M18 34 v58 c0 9.4 20.6 17 46 17 s46 -7.6 46 -17 v-58 z" fill="url(#cuerpo)"/>
+  <path d="M18 53 c0 9.4 20.6 17 46 17 s46 -7.6 46 -17" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M18 72 c0 9.4 20.6 17 46 17 s46 -7.6 46 -17" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
+  <ellipse cx="64" cy="34" rx="46" ry="17" fill="url(#tapa)"/>
+  <ellipse cx="64" cy="34" rx="46" ry="17" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2"/>
+
+  <!-- luna creciente -->
+  <circle cx="94" cy="26" r="17" fill="url(#luna)" mask="url(#creciente)"/>
+
+  <!-- estrellas -->
+  <path d="M30 8 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2 -5.8 -5.8 -2.2 5.8 -2.2 z" fill="#fde68a"/>
+  <path d="M117 52 l1.5 3.9 3.9 1.5 -3.9 1.5 -1.5 3.9 -1.5 -3.9 -3.9 -1.5 3.9 -1.5 z" fill="#fde68a"/>
+  <circle cx="52" cy="14" r="1.8" fill="#fde68a"/>
+  <circle cx="10" cy="40" r="1.5" fill="#fde68a"/>
+
+  <!-- "ñ" sobre el cilindro: SQL en español -->
+  <text x="64" y="103" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#ffffff">ñ</text>
+</svg>

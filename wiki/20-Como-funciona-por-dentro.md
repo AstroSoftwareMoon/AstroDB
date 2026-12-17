@@ -4,25 +4,15 @@
 escrito en Python puro (unas 6000 líneas, sin dependencias) precisamente para que se pueda
 leer y entender. Esta página es una visita guiada al código.
 
-```text
- "SELECCIONAR nombre DE clientes DONDE edad >= 18"
-        │
-        ▼
- ┌──────────────┐  lexico.py       Trocea el texto en "tokens" (palabras, números, símbolos)
- │   Léxico     │
- └──────┬───────┘
-        ▼
- ┌──────────────┐  analizador.py   Comprueba la gramática y construye un árbol (AST)
- │  Analizador  │  sintaxis.py     Las clases de los nodos del árbol
- └──────┬───────┘
-        ▼
- ┌──────────────┐  motor.py        Ejecuta el árbol: recorre tablas, filtra, une, agrupa...
- │    Motor     │  evaluador.py    Calcula expresiones y funciones fila a fila
- └──────┬───────┘  tipos.py, valores.py   Tipos de datos, comparaciones, NULO
-        ▼
- ┌──────────────┐  almacenamiento.py   Lee y escribe las tablas en disco (JSON)
- │ Almacenamiento│
- └──────────────┘
+```mermaid
+flowchart TD
+    T["SELECCIONAR nombre DE clientes DONDE edad >= 18"] --> L
+    L["<b>Léxico</b> · lexico.py<br/>trocea el texto en tokens"] --> A
+    A["<b>Analizador</b> · analizador.py, sintaxis.py<br/>comprueba la gramática y construye el árbol (AST)"] --> M
+    M["<b>Motor</b> · motor.py, evaluador.py<br/>recorre tablas, filtra, une, agrupa, calcula"] <--> D
+    D[("<b>Almacenamiento</b> · almacenamiento.py<br/>tablas en archivos JSON")]
+    M --> R["Tabla de resultados"]
+    V["tipos.py, valores.py<br/>tipos, comparaciones y NULO"] -.-> M
 ```
 
 ## 1. Léxico (lexico.py)

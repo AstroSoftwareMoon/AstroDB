@@ -1,0 +1,15 @@
+name: 📚 Mejorar la wiki
+description: Una errata, algo que no se entiende o un tema que falta
+labels: ["wiki"]
+body:
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      placeholder: wiki/10-Uniones-JOIN.md
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué mejorarías
+    validations:
+      required: true

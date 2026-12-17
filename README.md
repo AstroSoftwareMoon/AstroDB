@@ -1,7 +1,48 @@
-# AstroDB
+<div align="center">
 
-**AstroDB** es una base de datos relacional que funciona como **MariaDB**, pero con **todo el
-lenguaje SQL en español**: el *AstroSQL*.
+<img src="docs/img/banner.png" alt="AstroDB: la base de datos que habla español" width="100%">
+
+<br>
+
+[![Pruebas](https://github.com/AstroSoftwareMoon/AstroDB/actions/workflows/pruebas.yml/badge.svg)](https://github.com/AstroSoftwareMoon/AstroDB/actions/workflows/pruebas.yml)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Sin dependencias](https://img.shields.io/badge/dependencias-0-2ea44f)](pyproject.toml)
+[![SQL en español](https://img.shields.io/badge/SQL-en%20espa%C3%B1ol-8b5cf6)](wiki/18-Diccionario-espanol-ingles.md)
+[![Wiki: 20 lecciones](https://img.shields.io/badge/wiki-20%20lecciones-06b6d4)](wiki/Inicio.md)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
+[![Estrellas](https://img.shields.io/github/stars/AstroSoftwareMoon/AstroDB?style=social)](https://github.com/AstroSoftwareMoon/AstroDB/stargazers)
+
+**Una base de datos relacional como MariaDB, pero con todo el SQL en español.**<br>
+Aprende bases de datos en tu idioma y, cuando quieras, pasa a MariaDB o MySQL cambiando solo las palabras.
+
+[**📚 Wiki**](wiki/Inicio.md) ·
+[**🚀 Empezar**](#-empezar-en-1-minuto) ·
+[**🧩 Ejercicios**](wiki/19-Ejercicios.md) ·
+[**📖 Diccionario ES ↔ EN**](wiki/18-Diccionario-espanol-ingles.md) ·
+[**🇬🇧 English**](#-in-english)
+
+<br>
+
+<img src="docs/img/demo.gif" alt="Demostración de la consola de AstroDB: consultas en español, traducción a MariaDB y pistas de error" width="880">
+
+</div>
+
+---
+
+## ✨ ¿Por qué AstroDB?
+
+Aprender SQL ya es bastante difícil. Si además tienes que aprenderlo **en inglés**, tienes dos
+problemas a la vez. AstroDB te deja aprender **los conceptos** en español y te muestra en todo
+momento **cómo se dice en MariaDB**. Así, el día que uses una base de datos "de verdad", ya lo
+sabrás todo.
+
+<table>
+<tr>
+<th width="50%">🇪🇸 AstroSQL (AstroDB)</th>
+<th width="50%">🌍 SQL de MariaDB / MySQL</th>
+</tr>
+<tr>
+<td>
 
 ```sql
 CREAR TABLA clientes (
@@ -10,7 +51,8 @@ CREAR TABLA clientes (
   ciudad CADENA(50)
 );
 
-INSERTAR EN clientes (nombre, ciudad) VALORES ('Ana', 'Madrid'), ('Luis', 'Sevilla');
+INSERTAR EN clientes (nombre, ciudad)
+VALORES ('Ana', 'Madrid'), ('Luis', 'Sevilla');
 
 SELECCIONAR ciudad, CONTAR(*) COMO total
 DE clientes
@@ -19,7 +61,8 @@ AGRUPAR POR ciudad
 ORDENAR POR total DESC;
 ```
 
-Lo mismo en MariaDB:
+</td>
+<td>
 
 ```sql
 CREATE TABLE clientes (
@@ -28,7 +71,8 @@ CREATE TABLE clientes (
   ciudad VARCHAR(50)
 );
 
-INSERT INTO clientes (nombre, ciudad) VALUES ('Ana', 'Madrid'), ('Luis', 'Sevilla');
+INSERT INTO clientes (nombre, ciudad)
+VALUES ('Ana', 'Madrid'), ('Luis', 'Sevilla');
 
 SELECT ciudad, COUNT(*) AS total
 FROM clientes
@@ -37,110 +81,215 @@ GROUP BY ciudad
 ORDER BY total DESC;
 ```
 
-Su objetivo es **enseñar bases de datos en español**. Cuando entiendas los conceptos, pasar a
-MariaDB o MySQL es solo cambiar las palabras, y AstroDB te enseña en todo momento cómo se
-escribiría cada sentencia en inglés.
+</td>
+</tr>
+</table>
 
-## 📚 Wiki
+## 🚀 Empezar en 1 minuto
 
-La [**wiki**](wiki/Inicio.md) es un curso completo, desde "¿qué es una base de datos?" hasta
-transacciones y cómo funciona el motor por dentro. Cada ejemplo aparece en AstroSQL, con su
-equivalente en MariaDB y con el resultado real.
+Solo necesitas **Python 3.8 o superior**. No hay nada más que instalar.
 
-| | |
-|---|---|
-| [Primeros pasos](wiki/02-Instalacion-y-primeros-pasos.md) | [Consultas](wiki/06-Consultas-SELECCIONAR.md) |
-| [Tipos de datos](wiki/03-Tipos-de-datos.md) | [Uniones (JOIN)](wiki/10-Uniones-JOIN.md) |
-| [Restricciones y claves](wiki/12-Restricciones-y-claves.md) | [Transacciones](wiki/14-Transacciones.md) |
-| [Diccionario español ↔ inglés](wiki/18-Diccionario-espanol-ingles.md) | [Ejercicios](wiki/19-Ejercicios.md) |
-
-## Instalación
-
-Solo necesitas **Python 3.8+**. No tiene dependencias.
-
-```text
+```bash
 git clone https://github.com/AstroSoftwareMoon/AstroDB.git
 cd AstroDB
 pip install .
+
+astrodb < ejemplos/tienda.sql     # carga la tienda de ejemplo
+astrodb tienda                    # ¡y a jugar!
 ```
 
-O sin instalar nada: `python -m astrodb`.
+¿No quieres instalar nada? Ejecuta `python -m astrodb` desde la carpeta del proyecto.
 
-## Uso rápido
+<div align="center">
+<img src="docs/img/consola.png" alt="La consola de AstroDB con una consulta agrupada y el modo \ingles que muestra el equivalente en MariaDB" width="760">
+</div>
 
-```text
-$ astrodb < ejemplos/tienda.sql        # carga la base de datos de ejemplo
-$ astrodb tienda                       # abre la consola
-AstroDB [tienda]> SELECCIONAR nombre, precio DE productos DONDE precio > 50;
-+------------------+--------+
-| nombre           | precio |
-+------------------+--------+
-| Portátil 14"     | 799.00 |
-| Teclado mecánico |  89.50 |
-| Cafetera         |  59.00 |
-+------------------+--------+
-3 filas en el conjunto (0,001 seg)
+## 🎁 Qué incluye
 
-AstroDB [tienda]> traducir SELECCIONAR nombre DE clientes DONDE ciudad ES NULO;
-SELECT nombre FROM clientes WHERE ciudad IS NULL;
-```
+<table>
+<tr>
+<td width="50%" valign="top">
 
-| Programa           | Equivale a      | Para qué                                          |
-|--------------------|-----------------|---------------------------------------------------|
-| `astrodb`          | `mariadb`       | Consola interactiva y ejecución de guiones `.sql` |
-| `astrodb-servidor` | `mariadbd`      | Servidor de red (puerto 3307)                     |
-| `astrodb-volcado`  | `mariadb-dump`  | Copias de seguridad, en AstroSQL o en SQL de MariaDB (`--ingles`) |
+### 🗣️ Todo el SQL en español
+`SELECCIONAR`, `INSERTAR`, `ACTUALIZAR`, `ELIMINAR`, `CREAR TABLA`, `ALTERAR`, `UNIR`,
+`AGRUPAR POR`, `TENIENDO`, `UNION`, subconsultas, `CASO`, `EXISTE`... Las palabras clave no
+distinguen mayúsculas ni tildes: `DÓNDE` = `donde`.
 
-Desde Python:
+</td>
+<td width="50%" valign="top">
 
+### 🔁 Traductor a MariaDB incorporado
+Escribe `\ingles` en la consola y cada sentencia aparecerá también en inglés. Con
+`traducir <sentencia>` traduces sin ejecutar, y con `astrodb-volcado --ingles` exportas toda tu
+base de datos a SQL de MariaDB.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🧠 Se comporta como MariaDB
+Usa los mismos códigos de error (1062, 1452, 1064...), el modo estricto, la lógica de tres
+valores con `NULO`, `AUTO_INCREMENTO` y `ULTIMO_ID_INSERTADO()`, y la comparación de textos
+sin distinguir mayúsculas ni tildes (la `ñ` sigue siendo distinta de la `n`).
+
+</td>
+<td valign="top">
+
+### 🔐 Integridad de verdad
+`CLAVE PRIMARIA`, `UNICO`, `NO NULO`, `VERIFICAR`, y `CLAVE FORANEA` con `CASCADA`,
+`RESTRINGIR` y `ESTABLECER NULO`. Además: transacciones (`INICIAR TRANSACCION`, `CONFIRMAR`,
+`REVERTIR`), vistas e índices.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🧰 Las herramientas de MariaDB
+| AstroDB | MariaDB |
+|---|---|
+| `astrodb` | `mariadb` |
+| `astrodb-servidor` | `mariadbd` |
+| `astrodb-volcado` | `mariadb-dump` |
+
+</td>
+<td valign="top">
+
+### 🐍 Se usa desde Python
 ```python
 import astrodb
 
-con = astrodb.conectar(datos="./misdatos", base_datos="tienda")
-for fila in con.consultar("SELECCIONAR * DE clientes DONDE ciudad = ?", ["Madrid"]):
-    print(fila)
+con = astrodb.conectar(base_datos="tienda")
+con.consultar(
+    "SELECCIONAR * DE clientes DONDE ciudad = ?",
+    ["Madrid"])
 ```
 
-## Qué incluye
+</td>
+</tr>
+</table>
 
-- **SQL en español**: `SELECCIONAR`, `INSERTAR`, `ACTUALIZAR`, `ELIMINAR`, `CREAR`, `ALTERAR`,
-  `BORRAR`, `UNIR`, `AGRUPAR POR`, `TENIENDO`, `UNION`, subconsultas, `CASO`, `EXISTE`...
-  Las palabras clave ignoran mayúsculas y tildes (`DÓNDE` = `donde`).
-- **Tipos**: `ENTERO`, `ENTERO_GRANDE`, `DECIMAL`, `FLOTANTE`, `DOBLE`, `CADENA`, `TEXTO`,
-  `BOOLEANO`, `FECHA`, `FECHA_HORA`, `HORA`, `ENUMERADO`.
-- **Restricciones**: `CLAVE PRIMARIA`, `UNICO`, `NO NULO`, `POR DEFECTO`, `AUTO_INCREMENTO`,
-  `VERIFICAR`, y `CLAVE FORANEA` con `CASCADA`, `RESTRINGIR` y `ESTABLECER NULO`.
-- **Vistas, índices y transacciones** (`INICIAR TRANSACCION`, `CONFIRMAR`, `REVERTIR`).
-- **Más de 50 funciones**: `CONTAR`, `SUMAR`, `MAYUSCULAS`, `CONCATENAR`, `REDONDEAR`,
-  `DIFERENCIA_DIAS`, `SI_NULO`...
-- **Comportamiento de MariaDB**: los mismos códigos de error (1062, 1452, 1064...), modo
-  estricto, lógica de tres valores con `NULO`, comparación de textos sin distinguir mayúsculas
-  ni tildes (la `ñ` sigue siendo distinta de la `n`), división entera que devuelve decimal...
-- **Traductor a MariaDB**: `traducir`, `\ingles`, `astrodb.a_mariadb()` y
-  `astrodb-volcado --ingles`.
-- **Pistas al escribir en inglés**: si escribes `SELECT`, AstroDB te dice que en AstroDB se
-  escribe `SELECCIONAR`.
+### 💡 Errores que te enseñan
 
-## Diferencias con MariaDB
+¿Se te escapa el inglés? AstroDB te dice cómo se escribe en español. Y todos los errores llevan
+el mismo código que en MariaDB, así que puedes buscarlos en internet.
 
-AstroDB es una herramienta **educativa**, no un sustituto de MariaDB en producción:
+<div align="center">
+<img src="docs/img/pista.png" alt="Errores de AstroDB: pista cuando se escribe SELECT, tabla inexistente y entrada duplicada" width="760">
+</div>
 
-- Guarda cada tabla en un archivo JSON y recorre las tablas fila a fila. Va bien con miles de
-  filas, no con millones.
-- No tiene usuarios ni permisos (`GRANT`), procedimientos almacenados, disparadores
-  (*triggers*) ni funciones de ventana.
-- Las transacciones no se aíslan entre conexiones simultáneas.
-- Las vistas son de solo lectura.
+## 📚 La wiki: un curso completo
 
-## Pruebas
+La [**wiki**](wiki/Inicio.md) enseña bases de datos desde cero. **Cada ejemplo aparece en
+AstroSQL, en MariaDB y con el resultado real**, y todos se comprueban automáticamente en las
+pruebas.
 
-```text
-python -m pytest
+| 🌱 Primeros pasos | 🏗️ Definir datos | 🔎 Consultar | 🛠️ Herramientas |
+|---|---|---|---|
+| [¿Qué es una base de datos?](wiki/01-Que-es-una-base-de-datos.md) | [Bases de datos y tablas](wiki/04-Bases-de-datos-y-tablas.md) | [SELECCIONAR](wiki/06-Consultas-SELECCIONAR.md) | [Cliente, servidor y Python](wiki/15-Cliente-servidor-y-Python.md) |
+| [Instalación](wiki/02-Instalacion-y-primeros-pasos.md) | [Restricciones y claves](wiki/12-Restricciones-y-claves.md) | [Funciones](wiki/08-Funciones.md) | [Copias de seguridad](wiki/16-Copias-de-seguridad.md) |
+| [Tipos de datos](wiki/03-Tipos-de-datos.md) | [Índices y vistas](wiki/13-Indices-y-vistas.md) | [Agrupar](wiki/09-Agrupar-y-agregar.md) · [JOIN](wiki/10-Uniones-JOIN.md) | [Errores frecuentes](wiki/17-Errores-frecuentes.md) |
+| [Insertar y modificar](wiki/05-Insertar-actualizar-eliminar.md) | [Transacciones](wiki/14-Transacciones.md) | [Subconsultas y UNION](wiki/11-Subconsultas-y-UNION.md) | [Cómo funciona por dentro](wiki/20-Como-funciona-por-dentro.md) |
+
+📖 [Diccionario español ↔ inglés](wiki/18-Diccionario-espanol-ingles.md) · 🧩 [Ejercicios con soluciones](wiki/19-Ejercicios.md)
+
+<div align="center">
+<img src="docs/img/uniones.svg" alt="Diagramas de UNIR INTERNA, UNIR IZQUIERDA, UNIR DERECHA y anti-unión" width="760">
+</div>
+
+### 🛒 La base de datos de ejemplo
+
+Todos los ejemplos usan una pequeña tienda ([`ejemplos/tienda.sql`](ejemplos/tienda.sql)):
+
+```mermaid
+erDiagram
+    clientes ||--o{ pedidos : "hace"
+    pedidos ||--|{ lineas_pedido : "contiene"
+    productos ||--o{ lineas_pedido : "aparece en"
+    categorias |o--o{ productos : "agrupa"
+
+    clientes {
+        ENTERO id PK
+        CADENA nombre
+        CADENA email "UNICO"
+        CADENA ciudad
+        FECHA fecha_alta
+    }
+    pedidos {
+        ENTERO id PK
+        ENTERO cliente_id FK
+        FECHA fecha
+        ENUMERADO estado
+    }
+    lineas_pedido {
+        ENTERO pedido_id PK, FK
+        ENTERO producto_id PK, FK
+        ENTERO cantidad
+        DECIMAL precio_unidad
+    }
+    productos {
+        ENTERO id PK
+        CADENA nombre
+        ENTERO categoria_id FK
+        DECIMAL precio
+        ENTERO stock
+    }
+    categorias {
+        ENTERO id PK
+        CADENA nombre "UNICO"
+    }
 ```
 
-Las pruebas incluyen la comprobación de que **todos** los ejemplos AstroSQL de la wiki son
-sintácticamente correctos.
+## ⚖️ AstroDB y MariaDB
 
-## Licencia
+AstroDB es una herramienta **para aprender**, no para producción:
 
-MIT
+| | AstroDB | MariaDB |
+|---|:---:|:---:|
+| SQL en español | ✅ | ❌ |
+| Te enseña el equivalente en inglés | ✅ | — |
+| Tablas, claves, JOIN, subconsultas, vistas, transacciones | ✅ | ✅ |
+| Mismos códigos de error | ✅ | ✅ |
+| Instalación | `pip install .` (Python puro) | servidor completo |
+| Millones de filas, índices B+, concurrencia real | ❌ | ✅ |
+| Usuarios y permisos, procedimientos, disparadores | ❌ | ✅ |
+
+Cuando domines AstroDB, exporta tu base de datos con `astrodb-volcado --ingles` y cárgala en
+MariaDB. Funcionará tal cual.
+
+## 🤝 Contribuir
+
+¡Toda ayuda es bienvenida! Puedes corregir una errata en la wiki, añadir un ejercicio,
+implementar una función nueva o mejorar el motor. Lee la [guía para contribuir](CONTRIBUTING.md).
+
+```bash
+python -m pytest        # más de 300 pruebas, incluidos todos los ejemplos de la wiki
+```
+
+<div align="center">
+
+### ⭐ Si AstroDB te ayuda a aprender, dale una estrella
+
+Así llega a más gente que quiere aprender bases de datos en español.
+
+</div>
+
+---
+
+## 🇬🇧 In English
+
+**AstroDB** is an educational relational database that behaves like **MariaDB/MySQL**, but its
+whole SQL dialect (*AstroSQL*) is in **Spanish**: `SELECCIONAR … DE … DONDE` instead of
+`SELECT … FROM … WHERE`. It is written in pure Python with no dependencies. It has a
+MariaDB-style CLI, a network server, a dump tool and a Python API. It also has a built-in
+translator that shows the MariaDB equivalent of every statement. The repository includes a
+20-lesson Spanish course in the [wiki](wiki/Inicio.md), with every example shown in both
+AstroSQL and MariaDB.
+
+It is meant for Spanish speakers learning databases, and for teachers who want to explain SQL
+concepts without the language barrier.
+
+## 📄 Licencia
+
+[MIT](LICENSE). Úsalo, modifícalo y compártelo libremente, también en clase.
